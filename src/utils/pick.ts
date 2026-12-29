@@ -1,7 +1,5 @@
 /** @format */
 
-import { logger } from "../config/logger";
-
 /**
  * Create an object composed of the picked object properties
  * @param {Object} object
@@ -9,12 +7,11 @@ import { logger } from "../config/logger";
  * @returns {Object}
  */
 const pick = (object: any, keys: string[]): any => {
-  return keys.reduce((obj: any, key: string) => {
-    if (object && Object.prototype.hasOwnProperty.call(object, key)) {
-      obj[key] = object[key];
-    }
-    return obj;
-  }, {});
+  return Object.fromEntries(
+    keys
+      .filter((key) => object != null && Object.prototype.hasOwnProperty.call(object, key))
+      .map((key) => [key, object[key]])
+  );
 };
 
 export default pick;
